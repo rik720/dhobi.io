@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Laundry Service | IIM Kashipur</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Book laundry pickup from your hostel at IIM Kashipur. Delivered back within 24 hours.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10243a;--mute:#5b6b7b;--bg:#f4f7fa;--card:#fff;--line:#d9e2ea;--blue:#2447e0;--tag:#ffd84d;--ok:#12805c;--bad:#c62828;--r:14px}
+@media(prefers-color-scheme:dark){:root{--ink:#eaf1f8;--mute:#9db0c2;--bg:#0c1722;--card:#13212f;--line:#25384b;--blue:#7d97ff}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 calc(72px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2rem,9vw,3.4rem);font-weight:800}h2{font-size:1.5rem;margin-bottom:12px}h3{font-size:1.1rem}
+main{max-width:720px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.hero{background:var(--blue);color:#fff;border-radius:22px;padding:24px 20px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero p{max-width:30ch;margin:12px 0 18px;opacity:.92}
+.hero .tag{display:inline-block;background:var(--tag);color:#10243a;font-weight:700;font-size:.85rem;padding:5px 12px 5px 18px;border-radius:4px 14px 14px 4px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.btn{display:inline-block;border:0;border-radius:12px;background:var(--tag);color:#10243a;font:700 1rem/1 inherit;padding:15px 20px;min-height:48px;cursor:pointer;text-decoration:none;text-align:center}
+.btn.blue{background:var(--blue);color:#fff}.btn.full{width:100%}.btn:disabled{opacity:.5}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+table{width:100%;border-collapse:collapse}td,th{padding:10px 0;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right;font-weight:700;white-space:nowrap}tr:last-child td{border:0}
+.plans{display:grid;gap:12px}
+.plan{position:relative}.plan.flag{border:2px solid var(--blue)}
+.plan .price{font:800 2rem "Bricolage Grotesque",sans-serif}.plan .price small{font:400 .9rem system-ui;color:var(--mute)}
+.plan ul{padding-left:18px;margin:8px 0 14px;color:var(--mute)}
+.badge{position:absolute;top:-11px;right:14px;background:var(--tag);color:#10243a;font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:99px}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:48px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}.item small{color:var(--mute);display:block}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.qty input{width:52px;text-align:center;padding:8px 0}
+.bill{background:var(--ink);color:var(--bg);border-radius:var(--r);padding:16px;margin:16px 0}
+.bill div{display:flex;justify-content:space-between;padding:3px 0}.bill .t{font:800 1.5rem "Bricolage Grotesque",sans-serif;border-top:1px dashed #8fa1b3;margin-top:8px;padding-top:10px}
+.msg{padding:12px;border-radius:10px;margin:12px 0;display:none}.msg.show{display:block}.msg.ok{background:#e0f4ec;color:#0b5a40}.msg.err{background:#fde8e8;color:#8f1d1d}
+.steps{list-style:none;padding:0;margin:16px 0 0}.steps li{display:flex;gap:12px;padding:0 0 18px 0;position:relative;color:var(--mute)}
+.steps li:before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--card);flex:none;margin-top:4px;z-index:1}
+.steps li:not(:last-child):after{content:"";position:absolute;left:7px;top:20px;bottom:-4px;width:2px;background:var(--line)}
+.steps li.done{color:var(--ink)}.steps li.done:before{background:var(--ok);border-color:var(--ok)}.steps li.cur{color:var(--ink);font-weight:700}.steps li.cur:before{background:var(--tag);border-color:var(--blue)}
+.note{color:var(--mute);font-size:.88rem}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:9}
+nav a{flex:1;text-align:center;padding:12px 2px;color:var(--mute);text-decoration:none;font-size:.78rem;font-weight:600;min-height:56px}
+nav a b{display:block;font-size:1.25rem;line-height:1.2}nav a.on{color:var(--blue)}
+.demo{background:var(--tag);color:#10243a;text-align:center;font-size:.8rem;padding:6px;display:none}
+@media(min-width:640px){.plans{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo">Demo mode: orders are saved only on this device. Connect the backend in index.html (see README).</div>
+<main>
+
+<section id="home" class="on">
+<div class="hero"><span class="tag">Delivered in 24 hours</span><h1>Laundry, picked up from your room.</h1><p>Book online. We collect from your hostel, wash, and bring it back. Pickup and delivery are always included.</p><a class="btn" href="#book">Book a pickup</a></div>
+<div class="card"><h2>Pay per use</h2>
+<table><tbody>
+<tr><td>Wash + iron</td><td>₹25 / piece</td></tr>
+<tr><td>Wash + fold</td><td>₹20 / piece</td></tr>
+<tr><td>Emergency laundry</td><td>₹40 / piece</td></tr>
+<tr><td>Dry cleaning (shirt + blazer)</td><td>₹280 / set</td></tr>
+<tr><td>Shoe cleaning</td><td>₹150 / pair</td></tr></tbody></table>
+<p class="note">Minimum 5 garments per regular pickup. Dry cleaning and shoes are exempt and may take 48–72 hours.</p></div>
+<div class="card"><h2>How it works</h2><ol style="padding-left:20px;margin:0"><li>Book a pickup slot</li><li>We count and tag your clothes at the hostel</li><li>Cleaned at our partner laundry, quality checked</li><li>Delivered back to your room</li></ol></div>
+<a class="btn blue full" href="#plans">See monthly plans</a>
+</section>
+
+<section id="plans">
+<h2>Monthly plans</h2>
+<div class="plans" id="planList"></div>
+<p class="note">Credits are valid for 30 days. Up to 5 unused credits carry forward on renewal. Extra fold/iron credits cost ₹18/₹22. Upgrade fold to iron for ₹5.</p>
+</section>
+
+<section id="book">
+<h2>Book a pickup</h2>
+<form id="bookForm" class="card" novalidate>
+<label for="name">Full name</label><input id="name" autocomplete="name" required>
+<label for="sid">Student ID or campus email</label><input id="sid" autocomplete="email" required>
+<div class="row"><div><label for="hostel">Hostel / block</label><input id="hostel" required></div><div><label for="room">Room number</label><input id="room" required></div></div>
+<label for="phone">Phone (10 digits)</label><input id="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" required>
+<div class="row"><div><label for="date">Pickup date</label><input id="date" type="date" required></div><div><label for="slot">Time window</label><select id="slot"><option>8–10 am</option><option>2–4 pm</option><option>6–8 pm</option></select></div></div>
+<label for="plan">Subscription plan</label><select id="plan"><option value="">Pay per use</option><option>Basic</option><option>Smart</option><option>Plus</option></select>
+<h3 style="margin-top:18px">What are we collecting?</h3><div id="items"></div>
+<label for="notes">Notes (optional)</label><textarea id="notes" rows="2"></textarea>
+<div class="bill" aria-live="polite"><div id="lines"></div><div class="t"><span>Total</span><span id="total">₹0</span></div></div>
+<p class="note" id="planNote"></p>
+<div class="msg err" id="bookErr" role="alert"></div>
+<button class="btn blue full" id="bookBtn" type="submit">Confirm booking</button>
+</form>
+<div class="card msg ok" id="bookOk"></div>
+</section>
+
+<section id="track">
+<h2>Track your order</h2>
+<form id="trackForm" class="card"><label for="tid">Order ID</label><input id="tid" placeholder="LD-261208-AB12" autocapitalize="characters" required><div style="height:12px"></div><button class="btn blue full" type="submit">Check status</button>
+<div class="msg err" id="trackErr" role="alert"></div><ol class="steps" id="steps"></ol></form>
+</section>
+
+<section id="support">
+<h2>Help &amp; support</h2>
+<form id="supForm" class="card">
+<label for="sOrder">Order ID</label><input id="sOrder" autocapitalize="characters" required>
+<label for="sType">What went wrong?</label><select id="sType"><option>Missing clothes</option><option>Damaged clothes</option><option>Request rewash</option><option>Request refund</option><option>Other</option></select>
+<label for="sMsg">Details</label><textarea id="sMsg" rows="4" required></textarea>
+<label for="sPhone">Phone (10 digits)</label><input id="sPhone" type="tel" inputmode="numeric" maxlength="10" required>
+<div class="msg err" id="supErr" role="alert"></div><div class="msg ok" id="supOk"></div>
+<div style="height:12px"></div><button class="btn blue full" type="submit">Send report</button></form>
+</section>
+</main>
+
+<nav aria-label="Main">
+<a href="#home" data-s="home"><b>🏠</b>Home</a><a href="#plans" data-s="plans"><b>🏷️</b>Plans</a><a href="#book" data-s="book"><b>🧺</b>Book</a><a href="#track" data-s="track"><b>📍</b>Track</a><a href="#support" data-s="support"><b>💬</b>Help</a>
+</nav>
+
+<script>
+// ===== CONFIG: paste your Google Apps Script web app URL here (see README) =====
+const SCRIPT_URL = "";
+// ===============================================================================
+const $=id=>document.getElementById(id);
+const STAGES=["Booked","Collected","At vendor","Quality checked","Out for delivery","Delivered"];
+const ITEMS=[["fold","Wash + fold",20,"per piece"],["iron","Wash + iron",25,"per piece"],["emerg","Emergency laundry",40,"per piece, uses next slot"],["dry","Dry cleaning set",280,"shirt + blazer, 48–72 hrs"],["shoe","Shoe cleaning",150,"per pair, 48–72 hrs"]];
+const PLANS=[
+ {n:"Basic",p:499,f:20,i:5,g:25,k:4,d:"5% off"},
+ {n:"Smart",p:799,f:30,i:15,g:45,k:8,d:"18% off",flag:1},
+ {n:"Plus",p:1199,f:40,i:30,g:70,k:12,d:"23% off"}];
+const SECS=["home","plans","book","track","support"];
+const qty={fold:0,iron:0,emerg:0,dry:0,shoe:0};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+const show=(el,t,ok)=>{el.textContent=t;el.classList.add("show")};
+const hide=el=>el.classList.remove("show");
+
+// navigation
+function route(){const h=(location.hash||"#home").slice(1);const s=SECS.includes(h)?h:"home";
+ SECS.forEach(x=>$(x).classList.toggle("on",x===s));
+ document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.s===s));scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+if(!SCRIPT_URL)$("demo").style.display="block";
+
+// plans
+$("planList").innerHTML=PLANS.map(p=>`<div class="card plan ${p.flag?"flag":""}">${p.flag?'<span class="badge">Most popular</span>':""}<h3>${p.n}</h3><div class="price">${inr(p.p)}<small> / month</small></div>
+<ul><li>${p.f} wash + fold, ${p.i} wash + iron</li><li>${p.g} garments, ${p.k} pickups</li><li>${p.d} vs pay per use</li></ul>
+<button class="btn ${p.flag?"blue":"ghost"} full" data-plan="${p.n}">Choose ${p.n}</button></div>`).join("");
+$("planList").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(b){$("plan").value=b.dataset.plan;calc();location.hash="#book"}});
+
+// items
+$("items").innerHTML=ITEMS.map(([k,n,p,s])=>`<div class="item"><div>${n} <b>${inr(p)}</b><small>${s}</small></div>
+<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Fewer ${n}">−</button><input id="q_${k}" value="0" inputmode="numeric" maxlength="3" aria-label="${n} quantity"><button type="button" data-k="${k}" data-d="1" aria-label="More ${n}">+</button></div></div>`).join("");
+$("items").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;
+ qty[b.dataset.k]=Math.max(0,Math.min(200,qty[b.dataset.k]+ +b.dataset.d));$("q_"+b.dataset.k).value=qty[b.dataset.k];calc()});
+$("items").addEventListener("input",e=>{const k=e.target.id.slice(2);qty[k]=Math.max(0,Math.min(200,parseInt(e.target.value)||0));calc()});
+$("plan").addEventListener("change",calc);
+const dt=$("date");const today=new Date();dt.min=dt.value=today.toISOString().slice(0,10);
+
+function calc(){let t=0,h="";
+ ITEMS.forEach(([k,n,p])=>{if(qty[k]){t+=qty[k]*p;h+=`<div><span>${n} × ${qty[k]}</span><span>${inr(qty[k]*p)}</span></div>`}});
+ $("lines").innerHTML=h||"<div><span>Nothing added yet</span><span></span></div>";$("total").textContent=inr(t);
+ const pl=PLANS.find(p=>p.n===$("plan").value);
+ $("planNote").textContent=pl?`${pl.n} plan (${inr(pl.p)}/month): garments are deducted from your plan credits. Anything beyond your credits is billed at the rates above.`:"";
+ return t}
+calc();
+
+// backend
+async function send(payload){
+ if(!SCRIPT_URL){const k="ld_"+payload.type;const a=JSON.parse(localStorage.getItem(k)||"[]");a.push(payload);localStorage.setItem(k,JSON.stringify(a));return{ok:true}}
+ const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+ return r.json()}
+async function lookup(id){
+ if(!SCRIPT_URL){const a=JSON.parse(localStorage.getItem("ld_order")||"[]");const o=a.find(x=>x.id===id);return o?{found:true,status:"Booked"}:{found:false}}
+ const r=await fetch(SCRIPT_URL+"?action=track&id="+encodeURIComponent(id));return r.json()}
+const phoneOk=v=>/^[6-9]\d{9}$/.test(v);
+const newId=()=>{const d=new Date();const p=n=>String(n).padStart(2,"0");const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";for(let i=0;i<4;i++)r+=c[Math.floor(Math.random()*c.length)];return`LD-${String(d.getFullYear()).slice(2)}${p(d.getMonth()+1)}${p(d.getDate())}-${r}`};
+
+// booking
+let busy=false;
+$("bookForm").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;hide($("bookErr"));
+ const v=id=>$(id).value.trim();const err=m=>show($("bookErr"),m);
+ if(!v("name")||!v("sid")||!v("hostel")||!v("room"))return err("Fill in your name, student ID or email, hostel and room.");
+ if(!phoneOk(v("phone")))return err("Enter a valid 10-digit phone number.");
+ if(!v("date")||v("date")<dt.min)return err("Choose a pickup date from today onwards.");
+ const reg=qty.fold+qty.iron+qty.emerg,other=qty.dry+qty.shoe,plan=$("plan").value;
+ if(!reg&&!other&&!plan)return err("Add at least one item or choose a plan.");
+ if(reg&&reg<5)return err("Regular pickups need at least 5 garments. Add "+(5-reg)+" more, or book only dry cleaning or shoes.");
+ const o={type:"order",id:newId(),name:v("name"),sid:v("sid"),hostel:v("hostel"),room:v("room"),phone:v("phone"),date:v("date"),slot:$("slot").value,plan,fold:qty.fold,iron:qty.iron,emerg:qty.emerg,dry:qty.dry,shoe:qty.shoe,total:calc(),notes:v("notes"),ts:new Date().toISOString()};
+ busy=true;$("bookBtn").disabled=true;$("bookBtn").textContent="Booking…";
+ try{const r=await send(o);if(!r.ok)throw 0;
+  $("bookForm").style.display="none";const ok=$("bookOk");ok.classList.add("show");
+  ok.innerHTML=`<h3>Booking confirmed</h3><p>Your order ID is <b style="font-size:1.3rem">${esc(o.id)}</b>. Save it to track your order. We will collect on ${esc(o.date)}, ${esc(o.slot)}.</p><p>Pay by UPI at pickup.</p><button class="btn blue full" id="again">Book another</button>`;
+  $("again").onclick=()=>location.reload();scrollTo(0,0)}
+ catch(x){err("Could not send your booking. Check your connection and try again.")}
+ busy=false;$("bookBtn").disabled=false;$("bookBtn").textContent="Confirm booking"});
+
+// tracking
+$("trackForm").addEventListener("submit",async e=>{e.preventDefault();hide($("trackErr"));$("steps").innerHTML="";
+ const id=$("tid").value.trim().toUpperCase();if(!id)return;
+ try{const r=await lookup(id);if(!r.found)return show($("trackErr"),"No order found with that ID. Check it and try again.");
+  const i=Math.max(0,STAGES.indexOf(r.status));
+  $("steps").innerHTML=STAGES.map((s,n)=>`<li class="${n<i?"done":n===i?"cur":""}">${s}</li>`).join("")}
+ catch(x){show($("trackErr"),"Could not load status. Try again in a moment.")}});
+
+// support
+$("supForm").addEventListener("submit",async e=>{e.preventDefault();hide($("supErr"));hide($("supOk"));
+ if(!phoneOk($("sPhone").value.trim()))return show($("supErr"),"Enter a valid 10-digit phone number.");
+ try{const r=await send({type:"support",order:$("sOrder").value.trim().toUpperCase(),issue:$("sType").value,msg:$("sMsg").value.trim(),phone:$("sPhone").value.trim(),ts:new Date().toISOString()});
+  if(!r.ok)throw 0;show($("supOk"),"Report received. We will contact you on your phone.");$("supForm").reset()}
+ catch(x){show($("supErr"),"Could not send. Try again.")}});
+</script>
+</body>
+</html>
